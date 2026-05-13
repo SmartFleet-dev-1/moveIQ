@@ -23,34 +23,34 @@ public class Insurance {
      private String policyNumber;
 
      @NotNull
-     private LocalDate starDate;
+     private LocalDate startDate;
 
      @NotNull
      private LocalDate endDate;
 
      @DecimalMin(value = "0.0", inclusive = false)
-     private double premiumAmout;
+     private double premiumAmount;
 
      @NotBlank
      private String coverageType;
 
      @OneToOne(fetch = FetchType.EAGER)
      @JoinColumn(name = "vehicle_id", nullable = false)
-     Vehicle vehicle;
+     private Vehicle vehicle;
 
      public Insurance() {
      }
 
      public Insurance(Long insuranceId, @NotBlank String providerName, @NotBlank String policyNumber,
-               @NotNull LocalDate starDate, @NotNull LocalDate endDate,
-               @DecimalMin(value = "0.0", inclusive = false) double premiumAmout, @NotBlank String coverageType,
+               @NotNull LocalDate startDate, @NotNull LocalDate endDate,
+               @DecimalMin(value = "0.0", inclusive = false) double premiumAmount, @NotBlank String coverageType,
                Vehicle vehicle) {
           this.insuranceId = insuranceId;
           this.providerName = providerName;
           this.policyNumber = policyNumber;
-          this.starDate = starDate;
+          this.startDate = startDate;
           this.endDate = endDate;
-          this.premiumAmout = premiumAmout;
+          this.premiumAmount = premiumAmount;
           this.coverageType = coverageType;
           this.vehicle = vehicle;
      }
@@ -71,12 +71,12 @@ public class Insurance {
           this.policyNumber = policyNumber;
      }
 
-     public LocalDate getStarDate() {
-          return starDate;
+     public LocalDate getStartDate() {
+          return startDate;
      }
 
-     public void setStarDate(LocalDate starDate) {
-          this.starDate = starDate;
+     public void setStartDate(LocalDate startDate) {
+          this.startDate = startDate;
      }
 
      public LocalDate getEndDate() {
@@ -87,12 +87,12 @@ public class Insurance {
           this.endDate = endDate;
      }
 
-     public double getPremiumAmout() {
-          return premiumAmout;
+     public double getPremiumAmount() {
+          return premiumAmount;
      }
 
-     public void setPremiumAmout(double premiumAmout) {
-          this.premiumAmout = premiumAmout;
+     public void setPremiumAmount(double premiumAmount) {
+          this.premiumAmount = premiumAmount;
      }
 
      public String getCoverageType() {
@@ -114,8 +114,8 @@ public class Insurance {
      @Override
      public String toString() {
           return "Insurance [insuranceId=" + insuranceId + ", providerName=" + providerName + ", policyNumber="
-                    + policyNumber + ", starDate=" + starDate + ", endDate=" + endDate + ", premiumAmout="
-                    + premiumAmout + ", coverageType=" + coverageType + ", vehicle=" + vehicle + "]";
+                    + policyNumber + ", startDate=" + startDate + ", endDate=" + endDate + ", premiumAmount="
+                    + premiumAmount + ", coverageType=" + coverageType + ", vehicle=" + vehicle + "]";
      }
 
      public Long getInsuranceId() {

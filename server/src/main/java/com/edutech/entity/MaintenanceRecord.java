@@ -13,17 +13,17 @@ public class MaintenanceRecord {
      // Add the required code here!
      @Id
      @GeneratedValue(strategy = GenerationType.IDENTITY)
-     private Long maintainanceId;
+     private Long maintenanceId;
 
      @NotNull
      @PastOrPresent
-     private LocalDate serivceDate;
+     private LocalDate serviceDate;
 
      @NotBlank
      private String serviceType;
 
      @NotBlank
-     private String serviceCenter;
+          private String serviceCenter;
 
      @DecimalMin(value = "0.0", inclusive = false)
      private double serviceCost;
@@ -39,13 +39,13 @@ public class MaintenanceRecord {
      public MaintenanceRecord() {
      }
 
-     public MaintenanceRecord(Long maintainanceId, @NotNull @PastOrPresent LocalDate serivceDate,
+     public MaintenanceRecord(Long maintenanceId, @NotNull @PastOrPresent LocalDate serviceDate,
                @NotBlank String serviceType, @NotBlank String serviceCenter,
                @DecimalMin(value = "0.0", inclusive = false) double serviceCost, LocalDate nextServiceDate,
                String remarks,
                Vehicle vehicle) {
-          this.maintainanceId = maintainanceId;
-          this.serivceDate = serivceDate;
+          this.maintenanceId = maintenanceId;
+          this.serviceDate = serviceDate;
           this.serviceType = serviceType;
           this.serviceCenter = serviceCenter;
           this.serviceCost = serviceCost;
@@ -54,10 +54,10 @@ public class MaintenanceRecord {
           this.vehicle = vehicle;
      }
 
-     public MaintenanceRecord(@NotNull @PastOrPresent LocalDate serivceDate, @NotBlank String serviceType,
+     public MaintenanceRecord(@NotNull @PastOrPresent LocalDate serviceDate, @NotBlank String serviceType,
                @NotBlank String serviceCenter, @DecimalMin(value = "0.0", inclusive = false) double serviceCost,
                LocalDate nextServiceDate, String remarks, Vehicle vehicle) {
-          this.serivceDate = serivceDate;
+          this.serviceDate = serviceDate;
           this.serviceType = serviceType;
           this.serviceCenter = serviceCenter;
           this.serviceCost = serviceCost;
@@ -66,20 +66,20 @@ public class MaintenanceRecord {
           this.vehicle = vehicle;
      }
 
-     public Long getMaintainanceId() {
-          return maintainanceId;
+     public Long getMaintenanceId() {
+          return maintenanceId;
      }
 
-     public void setMaintainanceId(Long maintainanceId) {
-          this.maintainanceId = maintainanceId;
+     public void setMaintenanceId(Long maintenanceId) {
+          this.maintenanceId = maintenanceId;
      }
 
-     public LocalDate getSerivceDate() {
-          return serivceDate;
+     public LocalDate getServiceDate() {
+          return serviceDate;
      }
 
-     public void setSerivceDate(LocalDate serivceDate) {
-          this.serivceDate = serivceDate;
+     public void setServiceDate(LocalDate serviceDate) {
+          this.serviceDate = serviceDate;
      }
 
      public String getServiceType() {
@@ -132,10 +132,9 @@ public class MaintenanceRecord {
 
      @Override
      public String toString() {
-          return "MaintenanceRecord [maintainanceId=" + maintainanceId + ", serivceDate=" + serivceDate
-                    + ", serviceType=" + serviceType + ", serviceCenter=" + serviceCenter + ", serviceCost="
-                    + serviceCost + ", nextServiceDate=" + nextServiceDate + ", remarks=" + remarks + ", vehicle="
-                    + vehicle + "]";
+          return "MaintenanceRecord [maintenanceId=" + maintenanceId + ", serviceDate=" + serviceDate + ", serviceType="
+                    + serviceType + ", serviceCenter=" + serviceCenter + ", serviceCost=" + serviceCost
+                    + ", nextServiceDate=" + nextServiceDate + ", remarks=" + remarks + ", vehicle=" + vehicle + "]";
      }
 
 }

@@ -21,6 +21,9 @@ public class Vehicle {
      private String vehicleNumber;
 
      @NotBlank
+     String vehicleType;
+
+     @NotBlank
      private String brand;
 
      @NotBlank
@@ -52,12 +55,15 @@ public class Vehicle {
      public Vehicle() {
      }
 
-     public Vehicle(Long vehicleId, @NotBlank String vehicleNumber, @NotBlank String brand, @NotBlank String model,
-               @Min(1900) @Max(2100) int manufacturingYear, @NotBlank String fuelType, @Min(0) double mileage,
-               @NotBlank String status, Driver driver, List<MaintenanceRecord> maintenanceRecords,
+     public Vehicle(Long vehicleId, @NotBlank String vehicleNumber, @NotBlank String vehicleType,
+               @NotBlank String brand,
+               @NotBlank String model, @Min(1900) @Max(2100) int manufacturingYear, @NotBlank String fuelType,
+               @Min(0) double mileage, @NotBlank String status, Driver driver,
+               List<MaintenanceRecord> maintenanceRecords,
                Insurance insurance) {
           this.vehicleId = vehicleId;
           this.vehicleNumber = vehicleNumber;
+          this.vehicleType = vehicleType;
           this.brand = brand;
           this.model = model;
           this.manufacturingYear = manufacturingYear;
@@ -69,11 +75,13 @@ public class Vehicle {
           this.insurance = insurance;
      }
 
-     public Vehicle(@NotBlank String vehicleNumber, @NotBlank String brand, @NotBlank String model,
-               @Min(1900) @Max(2100) int manufacturingYear, @NotBlank String fuelType, @Min(0) double mileage,
-               @NotBlank String status, Driver driver, List<MaintenanceRecord> maintenanceRecords,
+     public Vehicle(@NotBlank String vehicleNumber, @NotBlank String vehicleType, @NotBlank String brand,
+               @NotBlank String model, @Min(1900) @Max(2100) int manufacturingYear, @NotBlank String fuelType,
+               @Min(0) double mileage, @NotBlank String status, Driver driver,
+               List<MaintenanceRecord> maintenanceRecords,
                Insurance insurance) {
           this.vehicleNumber = vehicleNumber;
+          this.vehicleType = vehicleType;
           this.brand = brand;
           this.model = model;
           this.manufacturingYear = manufacturingYear;
@@ -99,6 +107,14 @@ public class Vehicle {
 
      public void setVehicleNumber(String vehicleNumber) {
           this.vehicleNumber = vehicleNumber;
+     }
+
+     public String getVehicleType() {
+          return vehicleType;
+     }
+
+     public void setVehicleType(String vehicleType) {
+          this.vehicleType = vehicleType;
      }
 
      public String getBrand() {
@@ -171,14 +187,6 @@ public class Vehicle {
 
      public void setInsurance(Insurance insurance) {
           this.insurance = insurance;
-     }
-
-     @Override
-     public String toString() {
-          return "Vehicle [vehicleId=" + vehicleId + ", vehicleNumber=" + vehicleNumber + ", brand=" + brand
-                    + ", model=" + model + ", manufacturingYear=" + manufacturingYear + ", fuelType=" + fuelType
-                    + ", mileage=" + mileage + ", status=" + status + ", driver=" + driver + ", maintenanceRecords="
-                    + maintenanceRecords + ", insurance=" + insurance + "]";
      }
 
 }

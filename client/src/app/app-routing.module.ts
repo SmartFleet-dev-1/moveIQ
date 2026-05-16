@@ -8,13 +8,54 @@ import { DriverComponent } from './component/driver/driver.component';
 import { MaintenanceComponent } from './component/maintenance/maintenance.component';
 import { InsuranceComponent } from './component/insurance/insurance.component';
 import { AuthGuard } from './auth.guard';
+import { RoleGuard } from './role.guard';
 
 const routes: Routes = [
+<<<<<<< HEAD
      //Add the required code here!
+=======
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuard]
+  },
+
+  {
+    path: 'vehicles',
+    component: VehicleComponent,
+    canActivate: [AuthGuard, RoleGuard],
+    data: { roles: ['ADMIN', 'FLEET_MANAGER'] }
+  },
+
+  {
+    path: 'drivers',
+    component: DriverComponent,
+    canActivate: [AuthGuard, RoleGuard],
+    data: { roles: ['ADMIN', 'FLEET_MANAGER'] }
+  },
+
+  {
+    path: 'maintenance',
+    component: MaintenanceComponent,
+    canActivate: [AuthGuard, RoleGuard],
+    data: { roles: ['ADMIN', 'MECHANIC'] }
+  },
+
+  {
+    path: 'insurance',
+    component: InsuranceComponent,
+    canActivate: [AuthGuard, RoleGuard],
+    data: { roles: ['ADMIN'] }
+  }
+>>>>>>> 25adc7e... Complete
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }
